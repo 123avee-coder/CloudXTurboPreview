@@ -65,23 +65,12 @@ namespace CloudXTurboPreview
                         break;
                 }
             }
-            
-
-
-
-
-
             PlaylistSOM = SOM;
             PlaylistSegmentNo = SegNo;
             PlaylistDuration = Duration;
             PlaylistSegmentDuration = SegmentDuration;
             PlaylistSRNO = SrNo;
             PlaylistDT = dt.Copy();
-
-
-
-
-
             //Fill the segment grid
             if (dt.Rows.Count > 1)
             {
@@ -144,9 +133,6 @@ namespace CloudXTurboPreview
                 lbInventoryState.ForeColor = Color.DarkRed;
             }
 
-
-            
-
             General.Log(" [ClassChannels](Server_Ready), START SEARCH IN LOCAL");
             string extension = GetFileExtension(FileName, General.ClipPath, "NACK");
             if (extension == "NACK")
@@ -172,10 +158,7 @@ namespace CloudXTurboPreview
                 General.Log($" [ClassChannels](Server_Ready), CUE SET FROM LOCAL, FILE PATH: {FileName}");
             }
 
-
-
             FillVideoFormats();
-
 
             lock (m_objLock) // For preview access from worker thread
             {
@@ -187,9 +170,7 @@ namespace CloudXTurboPreview
                        
                         rewindToStart();
                       
-                        GC.Collect();
-
-                        
+                        GC.Collect();                      
 
                         // Create thread worker
                         if (AutomationThread == null || !AutomationThread.IsAlive)
@@ -204,113 +185,8 @@ namespace CloudXTurboPreview
                     }
                 }
             }
-          //  mAudioMeter.ChannelsUpdated += MAudioMeter1_ChannelsUpdated;
 
         }
-
-
-
-
-        //public async Task CheckPreviewFileAsync(string FileWithPath)
-        //{
-        //    try
-        //    {
-        //        //process strat varriable declaration
-        //        string FileMediaInfo = "";
-        //        bool IsValidFile = false;
-        //        string FileStatus = "FILE NOT FOUND";
-
-                   
-        //            //if available then start the process
-        //            if (FileWithPath != null)
-        //            {
-        //            //check the file validity with FFMPEG 
-        //            //IsValidFile = Task.Run(() => await General.CheckWithFFMPEG(FileWithPath));
-
-        //            bool IsValidFile = await General.CheckWithFFMPEG(FileWithPath);
-        //            if (IsValidFile)
-        //            {
-        //                //check the file validity with Mediainfo 
-        //                FileMediaInfo = General.GetGeneralParameter(FileWithPath, "error");
-        //                if (FileMediaInfo.ToString().Contains("errors"))
-        //                {
-        //                    // MediaInfo validation failed
-        //                    IsValidFile = false;
-        //                    FileMediaInfo = "";
-        //                    FileStatus = "MEDIA INFO ERROR";
-        //                }
-        //                else
-        //                {
-        //                    // FFmpeg & MediaInfo validation passed
-        //                    IsValidFile = true;
-        //                    FileStatus = "PASS";
-        //                    if (General.IsValidateFromMedialooks)
-        //                    {
-        //                        //Check with Medialooks SDK
-        //                        string ActualSOM = "";
-        //                        string ActualDuration = "";
-        //                        try
-        //                        {
-        //                            //Get the start timecode SOM
-        //                            (General.PreviewReader as IMFProps).PropsGet("info::start_timecode", out ActualSOM);
-
-        //                            //Get the actual duration
-        //                            General.PreviewReader.PropsGet("info::duration", out ActualDuration);
-
-        //                            //convert second to hour minute sec
-        //                            TimeSpan ts_dur = TimeSpan.FromSeconds(Convert.ToDouble(ActualDuration));
-
-        //                            //get duration in string format 
-        //                            ActualDuration = ts_dur.Hours.ToString("00") + ":" + ts_dur.Minutes.ToString("00") + ":" + ts_dur.Seconds.ToString("00") + ":" + (ts_dur.Milliseconds / 40).ToString("00");
-
-        //                            if ((ActualSOM == PlaylistSOM) && (Math.Abs(GetFrameFromTime(ActualDuration) - GetFrameFromTime(PlaylistDuration)) > 24))
-        //                            {
-        //                                // FFmpeg & MediaInfo validation passed
-        //                                IsValidFile = true;
-        //                                FileStatus = "PASS";
-        //                            }
-        //                            else
-        //                            {
-        //                                // FFmpeg & MediaInfo validation passed
-        //                                IsValidFile = true;
-        //                                FileStatus = "FILE MISMATCH ERROR";
-        //                            }
-        //                        }
-        //                        catch (Exception)
-        //                        {
-        //                            ActualSOM = "00:00:00:00";
-        //                            ActualDuration = "0";
-        //                        }
-        //                    }
-        //                }
-        //            }
-        //            else
-        //            {
-        //                // FFmpeg validation failed
-        //                FileStatus = "FFPROBE ERROR";
-
-        //            }
-        //            }
-
-
-        //            // Update the PreviewData table with validation result
-        //            if (IsValidFile)
-        //            {
-        //               // PreviewData.AsEnumerable().Where(r => r.Field<string>("ParentID") == NewRow.ParentID).ToList().ForEach(r => { r.SetField("Validate", FileStatus); r.SetField("mediainfo", FileMediaInfo); });
-        //            }
-        //            else
-        //            {
-        //                //PreviewData.AsEnumerable().Where(r => r.Field<string>("ParentID") == NewRow.ParentID).ToList().ForEach(r => r.SetField("Validate", FileStatus));
-        //            }
-
-        //    }
-        //    catch (Exception Ex)
-        //    {
-               
-        //    }
-
-        //}
-
         public static long GetFrameFromTime(string timecode)
         {
             if (string.IsNullOrWhiteSpace(timecode))
@@ -372,11 +248,8 @@ namespace CloudXTurboPreview
                     e.Value = "PENDING";
                     e.CellStyle.ForeColor = System.Drawing.Color.Orange;
                 }
-            }
-
-           
+            }    
         }
-
 
         private void thread_DoWork(CancellationToken token)
         {
