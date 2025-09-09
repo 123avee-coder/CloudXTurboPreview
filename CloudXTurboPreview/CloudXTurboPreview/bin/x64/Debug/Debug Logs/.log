@@ -1,0 +1,7 @@
+######################################## CloudX Preview Engine Log File Created At 06-July-2025 16:05:07 ########################################
+
+06-07-2025 16:05:07	 [ClassPrograms](Constructor) Command Receive : end
+06-07-2025 16:05:16	 [ClassPrograms](Constructor) Command Receive : config
+06-07-2025 16:08:19	 [ClassPrograms](Constructor) Communication with TCP(CLOUD) Protocol
+07-07-2025 12:15:32	 [ClassPrograms](Constructor) Communication with TCP(CLOUD) Protocol
+07-07-2025 12:15:37	 [ClassPrograms](Destructor) CLOUDX PREVIEW ENGINE CLOSE MANUALLY BY TASK BAR

@@ -1,0 +1,36 @@
+<?xml version="1.0" standalone="yes"?>
+<DataSet>
+  <SERVER>
+    <ServerIP>192.168.15.36</ServerIP>
+    <ServerPort>7004</ServerPort>
+    <PrimaryContentLocation>D:\Data\Content\VIDEOS</PrimaryContentLocation>
+    <SecondaryContentLocation>H:\Content\VideoM</SecondaryContentLocation>
+    <SwitchToBackUp>False</SwitchToBackUp>
+    <CheckWithSOM>False</CheckWithSOM>
+  </SERVER>
+  <PREVIEW>
+    <PreviewDefaultOutputFormat>eMVF_HD1080_60i</PreviewDefaultOutputFormat>
+    <PreviewNDIOut>True</PreviewNDIOut>
+    <PreviewNDIOutName>KEPLER</PreviewNDIOutName>
+    <PreviewNDIOutScalingQuality>18</PreviewNDIOutScalingQuality>
+    <PreviewSDIOut>False</PreviewSDIOut>
+    <PreviewSDIOutName>NDI Renderer</PreviewSDIOutName>
+    <PreviewSDIOutPort>NDI Renderer</PreviewSDIOutPort>
+    <ClientSettingsProviderServiceUri />
+  </PREVIEW>
+  <VALIDATION>
+    <FileValidationCheckMode>True</FileValidationCheckMode>
+    <FileValidationCheckPerFrame>False</FileValidationCheckPerFrame>
+    <FolderPath>D:\Data\ContentDump</FolderPath>
+    <TextFilePath>KL</TextFilePath>
+    <RedZoneAlertIpAddress>192.168.15.38</RedZoneAlertIpAddress>
+    <RedZoneAlertPort>7006</RedZoneAlertPort>
+    <FileFormats>txt</FileFormats>
+  </VALIDATION>
+  <DATABASE>
+    <DatabaseName>cpv3_mamcdb_cloud_today</DatabaseName>
+    <DatabaseTableName>tblclipsdetails</DatabaseTableName>
+    <DatabaseCommandTimeout>30</DatabaseCommandTimeout>
+    <DatabaseCNFKey>MEDIAX</DatabaseCNFKey>
+  </DATABASE>
+</DataSet>
